@@ -1,0 +1,2 @@
+experiment_key,start_date,end_date,primary_metric,guardrail_metric
+checkout_copy_experiment_01_87,1/13/26,2/22/26,purchase,support_ticket
