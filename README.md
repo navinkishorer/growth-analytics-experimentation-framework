@@ -179,15 +179,6 @@ make app
 
 ------------------------------------------------------------------------
 
-# 🎯 Example Questions Answered
-
--   Where is the largest drop-off in the activation funnel?
--   Which signup cohort has the highest 4-week retention?
--   Did Experiment B produce a statistically significant lift?
--   Which acquisition channels produce the highest LTV users?
-
-------------------------------------------------------------------------
-
 # 🔮 Future Roadmap
 
 - [ ] **Bayesian Inference:** Move beyond Frequentist p-values to calculate the *Probability of Being Best* using PyMC.
