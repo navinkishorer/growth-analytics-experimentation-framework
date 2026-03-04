@@ -191,4 +191,4 @@ make app
 # 👤 Author
 
 **Navin Kishore Ravi Kumar**\
-Data Analytics \| Growth Analytics \| Experimentation Systems
+Product Analytics \| Growth Analytics \| Experimentation Systems
