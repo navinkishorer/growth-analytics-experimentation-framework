@@ -37,7 +37,7 @@ built with Postgres, Python, and Streamlit.**
 
 ``` mermaid
 graph TD
-    A[Synthetic Data Generation] -->|CSV| B[(Postgres Raw Tables)]
+    A[Data Generation] -->|CSV| B[(Postgres Raw Tables)]
     B --> C{SQL Transformations}
     C -->|01 Staging| D[Clean Event Tables]
     D -->|02 Marts| E[Funnel Metrics & Cohorts]
