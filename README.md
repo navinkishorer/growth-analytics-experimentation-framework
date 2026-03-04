@@ -1,335 +1,203 @@
-# Growth Analytics + Experimentation Framework
+# 🚀 Growth Analytics & Experimentation Framework
 
-A local product analytics and experimentation framework designed to
-simulate how modern growth teams analyze acquisition, activation,
-retention, and experiment performance.
+[![Postgres](https://img.shields.io/badge/Database-PostgreSQL-336791?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Python](https://img.shields.io/badge/Analytics-Python%203.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![License:
+MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-The project models a realistic analytics workflow used by product and
-growth analytics teams. It generates synthetic product usage data,
-builds warehouse tables, computes funnel metrics, and evaluates A/B
-experiment lift.
+A simulated **product analytics and experimentation environment**
+designed to demonstrate how modern growth and product analytics teams
+analyze **acquisition, activation, retention, and experiment
+performance**.
 
-The goal is to demonstrate how analytics infrastructure supports product
-decision-making.
+This framework models a realistic analytics workflow:
 
-------------------------------------------------------------------------
-
-# Project Overview
-
-Modern product teams rely on structured analytics pipelines to answer
-questions such as:
-
-• Where do users drop off in the activation funnel?\
-• Which experiments increase conversion or retention?\
-• How do cohorts behave over time?
-
-This project recreates that workflow end-to-end.
-
-It generates event data, builds warehouse models, computes product
-metrics, and produces experiment readouts and dashboards.
-
-The result is a local analytics environment similar to what growth and
-product analytics teams operate internally.
+Synthetic event generation → warehouse modeling → growth metric
+computation → statistical experiment evaluation → stakeholder reporting.
 
 ------------------------------------------------------------------------
 
-# Key Features
+# 🧭 Project Overview
+
+Growth teams rely on structured analytics systems to answer critical
+product questions:
+
+-   Where do users drop off in the onboarding funnel?
+-   Which acquisition channels produce the most retained users?
+-   Did a new experiment increase conversion rates?
+-   How does retention evolve across signup cohorts?
+
+This project simulates that workflow using a **local analytics stack
+built with Postgres, Python, and Streamlit.**
+
+------------------------------------------------------------------------
+
+# 🛠 Architecture
+
+``` mermaid
+graph TD
+    A[Synthetic Data Generation] -->|CSV| B[(Postgres Raw Tables)]
+    B --> C{SQL Transformations}
+    C -->|01 Staging| D[Clean Event Tables]
+    D -->|02 Marts| E[Funnel Metrics & Cohorts]
+    D -->|03 Experiments| F[Experiment Aggregations]
+    E --> G[Python Analytics Layer]
+    F --> G
+    G --> H[Streamlit Dashboard]
+    G --> I[Markdown Experiment Reports]
+```
+
+# 🔄 Pipeline Stages
+
+1. **Synthetic Event Generation:** Simulated product events such as visits, signups, activations, and purchases are generated to mimic real user behavior.
+
+2. **Warehouse Storage (Postgres):** Raw event logs are loaded into a PostgreSQL warehouse running locally via Docker.
+
+3. **SQL Transformation Models:** Modular SQL scripts clean, normalize, and transform raw events into analytics-ready tables.
+
+4. **Python Analytics Layer:** Python computes funnel metrics, cohort retention, and statistical experiment analysis.
+
+5. **Streamlit Visualization:** A Streamlit dashboard presents growth metrics, experiment results, and product analytics insights.
+
+------------------------------------------------------------------------
+
+# 📊 Core Analytics Capabilities
 
 ## AARRR Growth Metrics
 
-The system computes core product metrics across the lifecycle:
+The framework tracks the core lifecycle metrics:
 
-• Acquisition\
-• Activation\
-• Retention\
-• Revenue
+-   **Acquisition**
+-   **Activation**
+-   **Retention**
+-   **Revenue**
 
-These metrics can be monitored across cohorts and time windows.
+Metrics are calculated across cohorts and time windows.
 
 ------------------------------------------------------------------------
 
-## Funnel Conversion Analysis
+## 🧪 Experimentation Framework
 
-User events are transformed into staged funnel models that track
-progression across product milestones.
+A structured A/B testing system evaluates product changes.
 
-Example:
+Key outputs:
+
+-   Control vs Treatment conversion rates
+-   Absolute and relative lift
+-   Statistical significance (p-values)
+-   Confidence intervals
+
+Automated Markdown summaries are generated for experiment results.
+
+------------------------------------------------------------------------
+
+## 📉 Product Analytics Modeling
+
+### Funnel Analysis
 
 Visit → Signup → Activation → Purchase
 
-Conversion rates and drop-off points are calculated directly from event
-logs.
+The system identifies where users drop off in the funnel.
+
+### Cohort Retention
+
+Cohort analysis tracks engagement across multiple weeks after signup.
 
 ------------------------------------------------------------------------
 
-## Cohort Retention Modeling
+# 💻 Technology Stack
 
-Users are grouped into signup cohorts and tracked across time.
-
-Retention heatmaps show how engagement changes week-over-week.
-
-This mirrors the retention analysis commonly used by product analytics
-teams.
-
-------------------------------------------------------------------------
-
-## Experimentation Framework
-
-The project includes an A/B experiment analysis system.
-
-It evaluates:
-
-• Control vs treatment conversion\
-• Absolute lift\
-• Relative lift\
-• Statistical significance
-
-Experiment results are automatically summarized into readable experiment
-reports.
+| Layer | Tool |
+|------|------|
+| Warehouse | PostgreSQL |
+| Modeling | SQL |
+| Analytics | Python (Pandas, SciPy) |
+| Visualization | Streamlit |
+| Workflow | Makefile |
+| Infrastructure | Docker |
 
 ------------------------------------------------------------------------
 
-# Architecture
+# 🚀 Quickstart
 
-CSV Inputs\
-↓\
-Raw Tables (Postgres)\
-↓\
-Staging Models\
-↓\
-Analytics Marts\
-├ Funnel Metrics\
-├ Cohort Retention\
-└ Experiment Results\
-↓\
-Python Analysis Layer\
-↓\
-Streamlit Dashboard + Experiment Reports
-
-------------------------------------------------------------------------
-
-# Technology Stack
-
-**Data Warehouse**\
-Postgres running locally via Docker Compose.
-
-**Data Modeling**\
-SQL transformations stored in the `sql/` directory.
-
-**Analytics Layer**\
-Python scripts for experiment analysis and metric computation.
-
-**Dashboard**\
-Streamlit application for visualizing product metrics.
-
-**Testing**\
-Unit tests validate experiment metric calculations.
-
-------------------------------------------------------------------------
-
-# Repository Structure
-
-    .
-    ├── app/
-    │   └── streamlit_app.py
-    │
-    ├── data/
-    │   └── raw/
-    │
-    ├── reports/
-    │   └── experiment_readouts/
-    │
-    ├── sql/
-    │   ├── 01_staging/
-    │   ├── 02_marts/
-    │   └── 03_experiments/
-    │
-    ├── src/
-    │   ├── generate_data.py
-    │   ├── load_raw.py
-    │   ├── build.py
-    │   └── experiments/
-    │
-    ├── tests/
-    │
-    ├── docker-compose.yml
-    ├── Makefile
-    └── README.md
-
-------------------------------------------------------------------------
-
-# Data Pipeline
-
-## 1. Generate Synthetic Data
-
-Synthetic product usage data is created to simulate a realistic product
-environment.
-
-Generated datasets include:
-
-• users\
-• events\
-• experiment exposures\
-• experiment definitions
-
-Files are written to:
-
-    data/raw/
-
-------------------------------------------------------------------------
-
-## 2. Load Raw Tables
-
-CSV files are ingested into Postgres raw tables:
-
-    raw_users
-    raw_events
-    raw_exposures
-    raw_experiments
-
-This mimics a typical warehouse ingestion layer.
-
-------------------------------------------------------------------------
-
-## 3. Build Warehouse Models
-
-SQL models are executed sequentially.
-
-    01_staging → clean event models
-    02_marts → funnel and retention metrics
-    03_experiments → experiment performance tables
-
-------------------------------------------------------------------------
-
-## 4. Analyze Experiments
-
-Python scripts evaluate A/B test results.
-
-Metrics computed:
-
-• Control conversion\
-• Treatment conversion\
-• Absolute lift\
-• Relative lift
-
-Markdown experiment summaries are generated automatically.
-
-Output location:
-
-    reports/experiment_readouts/
-
-------------------------------------------------------------------------
-
-## 5. Dashboard Visualization
-
-A Streamlit dashboard displays:
-
-• AARRR metrics\
-• Funnel conversion rates\
-• Cohort retention heatmaps\
-• Experiment results
-
-------------------------------------------------------------------------
-
-# Quickstart
-
-Clone the repository and run the full demo pipeline.
+### 1. Setup Environment
 
 ``` bash
 cp .env.example .env
+```
+
+### 2. Run Pipeline
+
+``` bash
 make setup
 make demo
+```
+
+### 3. Launch Dashboard
+
+``` bash
 make test
 make app
 ```
 
 ------------------------------------------------------------------------
 
-# Database Configuration
+# 📁 Repository Structure
 
-Defaults defined in `.env.example`
-
-    PGHOST=localhost
-    PGPORT=5432
-    PGDATABASE=analytics
-    PGUSER=postgres
-    PGPASSWORD=postgres
-
-------------------------------------------------------------------------
-
-# Make Commands
-
-Start local Postgres:
-
-    make up-db
-
-Generate synthetic data:
-
-    make generate-data
-
-Build warehouse models:
-
-    make build
-
-Run experiment analysis:
-
-    make analyze-experiments
-
-Launch dashboard:
-
-    make app
-
-Run the entire demo pipeline:
-
-    make demo
-
-Run unit tests:
-
-    make test
-
-Stop database container:
-
-    make down-db
+```
+.
+├── app/                    # Streamlit dashboard
+├── data/
+│   └── raw/                # Synthetic datasets
+├── reports/                # Experiment summaries
+├── sql/
+│   ├── 01_staging/         # Data cleaning
+│   ├── 02_marts/           # Funnel + retention models
+│   └── 03_experiments/     # Experiment aggregation
+├── src/                    # Python processing logic
+├── tests/                  # Unit tests
+├── Makefile
+├── docker-compose.yml
+├── requirements.txt
+└── README.md
+```
 
 ------------------------------------------------------------------------
 
-# Example Analytics Questions Answered
+## 🛠 Makefile Commands
 
-• What percentage of users reach activation after signup?\
-• Which cohort shows the highest retention after week 4?\
-• Which experiment variant produced the highest lift?\
-• Where does the largest funnel drop-off occur?
+| Command | Action |
+|--------|--------|
+| `make up-db` | Start Postgres |
+| `make generate-data` | Generate synthetic events |
+| `make build` | Run SQL models |
+| `make analyze-experiments` | Compute experiment metrics |
+| `make app` | Launch dashboard |
+| `make demo` | Run full pipeline |
 
-These questions reflect the daily work of product and growth analytics
-teams.
-
-------------------------------------------------------------------------
-
-# Skills Demonstrated
-
-• Product analytics metric design\
-• Experimentation frameworks\
-• Funnel and retention analysis\
-• Data warehouse modeling\
-• SQL transformation pipelines\
-• Python analytics workflows\
-• Reproducible analytics environments\
-• Dashboard visualization
 
 ------------------------------------------------------------------------
 
-# Future Improvements
+# 🎯 Example Questions Answered
 
-• Bayesian experiment evaluation\
-• Multi-variant testing support\
-• dbt integration for warehouse modeling\
-• event instrumentation simulation\
-• automated experiment monitoring
+-   Where is the largest drop-off in the activation funnel?
+-   Which signup cohort has the highest 4-week retention?
+-   Did Experiment B produce a statistically significant lift?
+-   Which acquisition channels produce the highest LTV users?
 
 ------------------------------------------------------------------------
 
-# Author
+# 🔮 Future Roadmap
 
-Navin Kishore Ravi Kumar
+- [ ] **Bayesian Inference:** Move beyond Frequentist p-values to calculate the *Probability of Being Best* using PyMC.
+- [ ] **dbt Core Integration:** Standardize the transformation layer with lineage tracking and automated data quality tests.
+- [ ] **A/B/n & Multivariate Testing:** Expand the framework to support multiple treatment arms and interaction effects.
+- [ ] **Metric Anomaly Detection:** Implement time-series monitoring to automatically flag significant drops in funnel conversion.
 
+------------------------------------------------------------------------
+
+# 👤 Author
+
+**Navin Kishore Ravi Kumar**\
 Data Analytics \| Growth Analytics \| Experimentation Systems
